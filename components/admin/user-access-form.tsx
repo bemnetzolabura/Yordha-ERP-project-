@@ -3,12 +3,7 @@
 import { useActionState } from "react";
 import { updateUserRolesAction } from "@/app/actions/users";
 import { initialActionState } from "@/lib/validations";
-
-type RoleOption = {
-  id: number;
-  name: string;
-  description: string | null;
-};
+import type { RoleOption } from "@/components/admin/types";
 
 export default function UserAccessForm({
   userId,

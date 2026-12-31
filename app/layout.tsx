@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import ServiceWorkerRegister from "@/components/sw-register";
+import ServiceWorkerRegister from "@/components/providers/service-worker-register";
 import { SITE } from "@/lib/site-config";
 import "./globals.css";
 

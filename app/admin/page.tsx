@@ -1,18 +1,14 @@
-import { logoutAction } from "@/app/actions/session";
-import CreateUserForm from "@/components/create-user-form";
-import UserAccessForm from "@/components/user-access-form";
-import UserStatusButton from "@/components/user-status-button";
+import CreateUserForm from "@/components/admin/create-user-form";
+import UsersPanel from "@/components/admin/users-panel";
+import type { AdminUser, RoleOption } from "@/components/admin/types";
+import PageHeading from "@/components/layout/page-heading";
+import AppShell from "@/components/layout/app-shell";
 import { query } from "@/lib/db";
 import { requireAdmin } from "@/lib/session";
-import { SITE } from "@/lib/site-config";
 
 export const dynamic = "force-dynamic";
 
-type Role = {
-  id: number;
-  name: string;
-  description: string | null;
-};
+type Role = RoleOption;
 
 type DbUser = {
   id: string;
@@ -27,25 +23,6 @@ type UserAssignment = {
   role_id: number;
   role_name: string;
 };
-
-type AdminUser = {
-  id: string;
-  username: string;
-  email: string;
-  fullName: string | null;
-  isActive: boolean;
-  roleIds: number[];
-  roles: string[];
-};
-
-function initials(value: string) {
-  return value
-    .split(/[\s._-]+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join("");
-}
 
 export default async function AdminPage() {
   const admin = await requireAdmin();
@@ -87,127 +64,39 @@ export default async function AdminPage() {
   const adminUsers = users.filter((user) => user.roles.includes("admin")).length;
 
   return (
-    <div className="app-shell">
-      <header className="app-header">
-        <div className="app-header-inner">
-          <div className="app-brand">
-            <img
-              className="brand-mark brand-logo"
-              src={SITE.logo.src}
-              alt={SITE.logoAlt}
-            />
-            <div>
-              {SITE.name}
-              <small>Administration</small>
-            </div>
-          </div>
-          <div className="user-chip">
-            <span>
-              Signed in as <strong>{admin.fullName || admin.username}</strong>
-            </span>
-            <form action={logoutAction}>
-              <button className="button button-secondary" type="submit">
-                Sign out
-              </button>
-            </form>
-          </div>
+    <AppShell user={admin} subtitle="Administration">
+      <PageHeading
+        title="Admin dashboard"
+        description="Create user accounts and control role assignments."
+      />
+
+      <section className="stats-grid">
+        <div className="stat-card">
+          <span>Total users</span>
+          <strong>{users.length}</strong>
         </div>
-      </header>
-
-      <main className="main-content">
-        <div className="page-heading">
-          <div>
-            <h1>Admin dashboard</h1>
-            <p>Create user accounts and control role assignments.</p>
-          </div>
+        <div className="stat-card">
+          <span>Active users</span>
+          <strong>{activeUsers}</strong>
         </div>
+        <div className="stat-card">
+          <span>Admins</span>
+          <strong>{adminUsers}</strong>
+        </div>
+        <div className="stat-card">
+          <span>Roles</span>
+          <strong>{rolesResult.rows.length}</strong>
+        </div>
+      </section>
 
-        <section className="stats-grid">
-          <div className="stat-card">
-            <span>Total users</span>
-            <strong>{users.length}</strong>
-          </div>
-          <div className="stat-card">
-            <span>Active users</span>
-            <strong>{activeUsers}</strong>
-          </div>
-          <div className="stat-card">
-            <span>Admins</span>
-            <strong>{adminUsers}</strong>
-          </div>
-          <div className="stat-card">
-            <span>Roles</span>
-            <strong>{rolesResult.rows.length}</strong>
-          </div>
-        </section>
-
-        <section className="admin-grid">
-          <CreateUserForm roles={rolesResult.rows} />
-
-          <div className="users-panel">
-            <div className="users-panel-header">
-              <div>
-                <h2>Users</h2>
-                <p>{users.length} account{users.length === 1 ? "" : "s"} found</p>
-              </div>
-            </div>
-
-            <div className="user-list">
-              {users.map((user) => {
-                const displayName = user.fullName || user.username;
-                const isCurrentUser = user.id === admin.id;
-
-                return (
-                  <article key={user.id} className="user-row">
-                    <div className="user-main">
-                      <div className="user-title">
-                        <span className="avatar">{initials(displayName)}</span>
-                        <div>
-                          <h3>{displayName}</h3>
-                          <p>{user.email}</p>
-                          <div className="badge-row">
-                            {user.roles.map((role) => (
-                              <span key={role} className="badge badge-admin">
-                                {role}
-                              </span>
-                            ))}
-                            <span className={`badge ${user.isActive ? "badge-active" : "badge-inactive"}`}>
-                              {user.isActive ? "Active" : "Inactive"}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="user-actions">
-                        <UserStatusButton
-                          userId={user.id}
-                          isActive={user.isActive}
-                          disabled={isCurrentUser}
-                        />
-                      </div>
-                    </div>
-
-                    {isCurrentUser ? (
-                      <p className="muted" style={{ marginTop: 12, fontSize: 13 }}>
-                        You cannot change your own account.
-                      </p>
-                    ) : (
-                      <details className="user-details">
-                        <summary>Manage roles</summary>
-                        <UserAccessForm
-                          userId={user.id}
-                          roles={rolesResult.rows}
-                          assignedRoleIds={user.roleIds}
-                        />
-                      </details>
-                    )}
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      </main>
-    </div>
+      <section className="admin-grid">
+        <CreateUserForm roles={rolesResult.rows} />
+        <UsersPanel
+          users={users}
+          roles={rolesResult.rows}
+          currentUserId={admin.id}
+        />
+      </section>
+    </AppShell>
   );
 }

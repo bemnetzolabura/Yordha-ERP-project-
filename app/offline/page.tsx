@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Brand from "@/components/layout/brand";
 import { SITE } from "@/lib/site-config";
 
 export const metadata = {
@@ -9,15 +10,7 @@ export default function OfflinePage() {
   return (
     <main className="page">
       <div className="auth-shell">
-        <div className="brand">
-          <img
-            className="brand-logo"
-            src={SITE.logo.src}
-            alt={SITE.logoAlt}
-          />
-          <h1>{SITE.name}</h1>
-          <p>{SITE.tagline}</p>
-        </div>
+        <Brand variant="login" />
         <section className="card auth-card">
           <div className="card-header">
             <h2>You are offline</h2>
