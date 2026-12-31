@@ -1,12 +1,13 @@
 import { redirect } from "next/navigation";
 import PageHeading from "@/components/layout/page-heading";
 import AppShell from "@/components/layout/app-shell";
+import { config } from "@/lib/config";
 import { requireAuth } from "@/lib/session";
 
 export default async function DashboardPage() {
   const user = await requireAuth();
 
-  if (user.roles.includes("admin")) {
+  if (user.roles.includes(config.ADMIN_ROLE)) {
     redirect("/admin");
   }
 
