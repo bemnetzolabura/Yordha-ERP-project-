@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { loginAction } from "@/app/actions/auth";
 import { initialActionState } from "@/lib/validations";
+import { SITE } from "@/lib/site-config";
 
 export default function LoginForm() {
   const [state, formAction, isPending] = useActionState(loginAction, initialActionState);
@@ -11,7 +12,7 @@ export default function LoginForm() {
     <form action={formAction} className="card auth-card">
       <div className="card-header">
         <h2>Sign in</h2>
-        <p>Use your administrator-provided credentials to access Yordahe ERP.</p>
+        <p>Use your administrator-provided credentials to access {SITE.name}.</p>
       </div>
 
       {state.status === "error" && state.message ? (

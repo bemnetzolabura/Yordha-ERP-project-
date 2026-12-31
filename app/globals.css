@@ -67,6 +67,19 @@ a {
   font-weight: 800;
   letter-spacing: -0.04em;
   margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.brand-logo {
+  object-fit: contain;
+}
+
+.brand .brand-logo {
+  width: 84px;
+  height: 84px;
+  margin-bottom: 14px;
+  background: transparent;
+  border-radius: 0;
 }
 
 .brand h1 {

@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { logoutAction } from "@/app/actions/session";
 import { requireAuth } from "@/lib/session";
+import { SITE } from "@/lib/site-config";
 
 export default async function DashboardPage() {
   const user = await requireAuth();
@@ -14,10 +15,14 @@ export default async function DashboardPage() {
       <header className="app-header">
         <div className="app-header-inner">
           <div className="app-brand">
-            <div className="brand-mark">YP</div>
+            <img
+              className="brand-mark brand-logo"
+              src={SITE.logo.src}
+              alt={SITE.logoAlt}
+            />
             <div>
-              Yordahe ERP
-              <small>Yordahe Packaging PLC</small>
+              {SITE.name}
+              <small>{SITE.tagline}</small>
             </div>
           </div>
           <div className="user-chip">

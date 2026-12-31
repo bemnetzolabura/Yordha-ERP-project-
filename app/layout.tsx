@@ -1,9 +1,20 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import ServiceWorkerRegister from "@/components/sw-register";
+import { SITE } from "@/lib/site-config";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Yordahe ERP",
-  description: "Yordahe Packaging PLC enterprise resource planning system",
+  title: SITE.name,
+  description: SITE.description,
+  applicationName: SITE.name,
+  icons: {
+    icon: SITE.logo.src,
+    apple: SITE.logo.appleTouch,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: SITE.themeColor,
 };
 
 export default function RootLayout({
@@ -12,8 +23,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang={SITE.locale}>
+      <body>
+        {children}
+        <ServiceWorkerRegister />
+      </body>
     </html>
   );
 }

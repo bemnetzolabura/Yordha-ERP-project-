@@ -4,6 +4,7 @@ import UserAccessForm from "@/components/user-access-form";
 import UserStatusButton from "@/components/user-status-button";
 import { query } from "@/lib/db";
 import { requireAdmin } from "@/lib/session";
+import { SITE } from "@/lib/site-config";
 
 export const dynamic = "force-dynamic";
 
@@ -90,9 +91,13 @@ export default async function AdminPage() {
       <header className="app-header">
         <div className="app-header-inner">
           <div className="app-brand">
-            <div className="brand-mark">YP</div>
+            <img
+              className="brand-mark brand-logo"
+              src={SITE.logo.src}
+              alt={SITE.logoAlt}
+            />
             <div>
-              Yordahe ERP
+              {SITE.name}
               <small>Administration</small>
             </div>
           </div>

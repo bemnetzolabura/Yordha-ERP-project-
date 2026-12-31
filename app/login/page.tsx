@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import LoginForm from "@/components/login-form";
 import { getSessionUser } from "@/lib/session";
+import { SITE } from "@/lib/site-config";
 
 export default async function LoginPage() {
   const user = await getSessionUser();
@@ -13,9 +14,13 @@ export default async function LoginPage() {
     <main className="page">
       <div className="auth-shell">
         <div className="brand">
-          <div className="brand-mark">YP</div>
-          <h1>Yordahe ERP</h1>
-          <p>Yordahe Packaging PLC</p>
+          <img
+            className="brand-logo"
+            src={SITE.logo.src}
+            alt={SITE.logoAlt}
+          />
+          <h1>{SITE.name}</h1>
+          <p>{SITE.tagline}</p>
         </div>
         <LoginForm />
       </div>

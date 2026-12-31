@@ -1,0 +1,16 @@
+{
+  "name": "Yordahe ERP",
+  "shortName": "Yordahe",
+  "tagline": "Yordahe Packaging PLC",
+  "description": "Yordahe Packaging PLC enterprise resource planning system",
+  "logoAlt": "Yordahe logo",
+  "logo": {
+    "src": "/brand/logo.png",
+    "icon192": "/brand/icon-192.png",
+    "icon512": "/brand/icon-512.png",
+    "appleTouch": "/brand/apple-touch-icon.png"
+  },
+  "themeColor": "#155e75",
+  "backgroundColor": "#ffffff",
+  "locale": "en"
+}
