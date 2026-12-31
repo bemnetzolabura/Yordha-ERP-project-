@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
-import { getUserWithAccess } from "@/lib/auth-queries";
+import { config } from "@/lib/config";
+import { getUserWithAccess } from "@/lib/queries/auth";
 
 export type SessionUser = {
   id: string;
@@ -19,14 +20,14 @@ export async function getSessionUser(): Promise<SessionUser | null> {
   if (!userId) return null;
 
   const user = await getUserWithAccess(userId);
-  if (!user || !user.is_active) return null;
+  if (!user || !user.isActive) return null;
 
   return {
     id: user.id,
     username: user.username,
     email: user.email,
-    fullName: user.full_name,
-    isActive: user.is_active,
+    fullName: user.fullName,
+    isActive: user.isActive,
     roles: user.roles,
     permissions: user.permissions,
   };
@@ -40,10 +41,10 @@ export async function requireAuth(): Promise<SessionUser> {
 
 export async function requireAdmin(): Promise<SessionUser> {
   const user = await requireAuth();
-  if (!user.roles.includes("admin")) redirect("/dashboard");
+  if (!user.roles.includes(config.ADMIN_ROLE)) redirect("/dashboard");
   return user;
 }
 
 export function hasPermission(user: SessionUser, permission: string) {
-  return user.permissions.includes(permission) || user.roles.includes("admin");
+  return user.permissions.includes(permission) || user.roles.includes(config.ADMIN_ROLE);
 }

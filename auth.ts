@@ -2,7 +2,8 @@ import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
-import { getUserByIdentifier } from "@/lib/auth-queries";
+import { config } from "@/lib/config";
+import { getUserByIdentifier } from "@/lib/queries/auth";
 
 const credentialsSchema = z.object({
   username: z.string().min(1),
@@ -12,7 +13,7 @@ const credentialsSchema = z.object({
 export const { handlers, auth, signIn, signOut } = NextAuth({
   session: {
     strategy: "jwt",
-    maxAge: 8 * 60 * 60,
+    maxAge: config.SESSION_MAX_AGE_SECONDS,
   },
   pages: {
     signIn: "/login",
@@ -29,15 +30,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         if (!parsed.success) return null;
 
         const user = await getUserByIdentifier(parsed.data.username);
-        if (!user || !user.is_active) return null;
+        if (!user || !user.isActive) return null;
 
-        const validPassword = await bcrypt.compare(parsed.data.password, user.password_hash);
+        const validPassword = await bcrypt.compare(parsed.data.password, user.passwordHash);
         if (!validPassword) return null;
 
         return {
           id: user.id,
           email: user.email,
-          name: user.full_name || user.username,
+          name: user.fullName || user.username,
           username: user.username,
           roles: user.roles,
           permissions: user.permissions,
